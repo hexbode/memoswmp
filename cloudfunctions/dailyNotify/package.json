@@ -1,0 +1,9 @@
+{
+  "name": "dailyNotify",
+  "version": "1.0.0",
+  "description": "每日扫描保修与保养到期并发送订阅消息",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~4.0.2"
+  }
+}

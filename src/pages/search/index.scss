@@ -1,0 +1,56 @@
+.search-page {
+  padding-bottom: 60rpx;
+
+  &__header {
+    padding: 20rpx 32rpx 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22rpx;
+  }
+
+  &__body {
+    padding: 30rpx 32rpx 0;
+  }
+
+  &__count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rpx 20rpx;
+    font-size: 23rpx;
+  }
+}
+
+.search-box--focus {
+  border: 2rpx solid rgba(47, 125, 98, 0.4);
+}
+
+.search-hints {
+  padding: 12rpx 4rpx;
+
+  &__title {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 18rpx;
+  }
+
+  &__title--second {
+    margin-top: 34rpx;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14rpx;
+  }
+
+  &__desc {
+    display: block;
+    margin-top: 44rpx;
+    font-size: 22rpx;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+}

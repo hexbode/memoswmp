@@ -1,0 +1,9 @@
+{
+  "name": "exportData",
+  "version": "1.0.0",
+  "description": "导出当前用户全部数据为 JSON 备份",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~4.0.2"
+  }
+}

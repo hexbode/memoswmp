@@ -1,0 +1,22 @@
+{
+  "miniprogramRoot": "./dist",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "projectname": "life-keeper",
+  "description": "生活管家：物品档案、保修与保养提醒",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "compileHotReLoad": true,
+    "postcss": false,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.7.0",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {}
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+preview-h5/
+lib/
+.screenshots/
+.swc/
+*.log
+.DS_Store

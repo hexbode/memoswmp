@@ -1,0 +1,9 @@
+{
+  "name": "deleteItem",
+  "version": "1.0.0",
+  "description": "删除物品及其照片、记录与提醒",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~4.0.2"
+  }
+}

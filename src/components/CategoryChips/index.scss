@@ -1,0 +1,22 @@
+.category-chips {
+  width: 100%;
+  white-space: nowrap;
+
+  &__row {
+    display: inline-flex;
+    gap: 14rpx;
+    padding: 2rpx 0;
+  }
+
+  &__dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    margin-right: 10rpx;
+    flex-shrink: 0;
+  }
+
+  .chip--active .category-chips__dot {
+    background: #ffffff !important;
+  }
+}

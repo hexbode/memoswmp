@@ -1,0 +1,115 @@
+.items-page {
+  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+}
+
+.items-header {
+  padding: 24rpx 32rpx 0;
+
+  &__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 26rpx;
+  }
+
+  &__title {
+    display: block;
+    font-size: 46rpx;
+    font-weight: 600;
+    letter-spacing: 2rpx;
+    color: var(--ink);
+  }
+
+  &__sub {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: var(--ink-3);
+  }
+
+  &__search-entry {
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+  }
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  height: 82rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+
+  &__icon {
+    color: var(--ink-3);
+  }
+
+  &__input {
+    flex: 1;
+    height: 72rpx;
+    font-size: 27rpx;
+    color: var(--ink);
+  }
+
+  &__clear {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    color: var(--ink-2);
+    font-size: 28rpx;
+    line-height: 38rpx;
+    text-align: center;
+    flex-shrink: 0;
+  }
+}
+
+.status-switch {
+  display: flex;
+  gap: 8rpx;
+  padding: 6rpx;
+  margin: 24rpx 0 20rpx;
+  background: var(--bg-deep);
+  border-radius: 18rpx;
+
+  &__item {
+    flex: 1;
+    height: 62rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14rpx;
+    font-size: 25rpx;
+    color: var(--ink-2);
+    transition: all 0.2s ease;
+  }
+
+  &__item--active {
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 4rpx 12rpx rgba(30, 42, 36, 0.08);
+  }
+}
+
+.items-list {
+  padding: 28rpx 32rpx 0;
+
+  &__end {
+    display: block;
+    text-align: center;
+    font-size: 22rpx;
+    color: var(--ink-3);
+    padding: 26rpx 0 10rpx;
+  }
+}

@@ -1,0 +1,509 @@
+/**
+ * 全局主题与通用样式
+ * 设计基调：暖白底 + 墨绿主色，卡片化布局，强调「生活档案」的踏实感
+ * 说明：变量同时挂在 page（小程序）与 body（H5）上，保证两端主题一致
+ */
+page,
+body {
+  /* ---------- 设计变量 ---------- */
+  --bg: #f4f6f2;
+  --bg-deep: #e8eee8;
+  --card: #ffffff;
+  --ink: #1e2a24;
+  --ink-2: #5f6d65;
+  --ink-3: #94a099;
+  --line: #e7ece8;
+  --primary: #2f7d62;
+  --primary-deep: #1f5540;
+  --primary-soft: #e6f2ec;
+  --danger: #c2564a;
+  --danger-soft: #fbedeb;
+  --warn: #b37c2e;
+  --warn-soft: #fbf3e2;
+  --blue: #3f6fe0;
+  --blue-soft: #edf1fd;
+  --purple: #7a5af8;
+  --purple-soft: #f1edfe;
+  --radius-lg: 30rpx;
+  --radius-md: 22rpx;
+  --radius-sm: 14rpx;
+  --shadow: 0 12rpx 32rpx rgba(30, 42, 36, 0.06);
+  --shadow-soft: 0 6rpx 18rpx rgba(30, 42, 36, 0.04);
+
+  /* ---------- Taroify 主题覆盖 ---------- */
+  --primary-color: #2f7d62;
+  --text-color: #1e2a24;
+  --text-color-2: #5f6d65;
+  --text-color-3: #94a099;
+  --border-color: #e7ece8;
+  --background-color: #f4f6f2;
+  --background-color-2: #ffffff;
+  --button-border-radius: 999rpx;
+  --button-height-large: 96rpx;
+  --button-font-size-large: 30rpx;
+  --button-primary-background-color: #2f7d62;
+  --button-primary-border-color: #2f7d62;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* ---------- 布局 ---------- */
+.page-shell {
+  min-height: 100vh;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+
+.page-shell--form {
+  padding-bottom: calc(200rpx + env(safe-area-inset-bottom));
+}
+
+.section-wrap {
+  padding: 0 32rpx;
+  margin-top: 36rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 1rpx;
+}
+
+.section-sub {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.section-link {
+  font-size: 24rpx;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.card--flat {
+  box-shadow: var(--shadow-soft);
+}
+
+.card--padding {
+  padding: 28rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+}
+
+/* ---------- 文本 ---------- */
+.muted {
+  color: var(--ink-2);
+}
+
+.faint {
+  color: var(--ink-3);
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: var(--bg-deep);
+}
+
+.tag--primary {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.tag--danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.tag--warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.tag--blue {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.tag--plain {
+  background: transparent;
+  border: 1rpx solid var(--line);
+}
+
+/* ---------- 筛选 chip ---------- */
+.chip-row {
+  display: flex;
+  gap: 16rpx;
+  white-space: nowrap;
+}
+
+.chip-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 25rpx;
+  border: 1rpx solid var(--line);
+  transition: all 0.2s ease;
+}
+
+.chip--active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 8rpx 18rpx rgba(47, 125, 98, 0.24);
+}
+
+.chip--small {
+  height: 52rpx;
+  padding: 0 20rpx;
+  font-size: 23rpx;
+}
+
+/* ---------- 通用按钮（非 Taroify 的小按钮） ---------- */
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.mini-btn--solid {
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.mini-btn--ghost {
+  color: var(--ink-2);
+  background: transparent;
+  border: 1rpx solid var(--line);
+}
+
+.pressable {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pressable:active {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+
+/* ---------- 图标（纯 CSS 绘制，避免字体/图片依赖） ---------- */
+.icon-search {
+  position: relative;
+  width: 26rpx;
+  height: 26rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.icon-search::after {
+  content: '';
+  position: absolute;
+  width: 12rpx;
+  height: 3rpx;
+  border-radius: 3rpx;
+  background: currentColor;
+  right: -9rpx;
+  bottom: -1rpx;
+  transform: rotate(45deg);
+}
+
+.icon-plus {
+  position: relative;
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+
+.icon-plus::before,
+.icon-plus::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  border-radius: 4rpx;
+}
+
+.icon-plus::before {
+  left: 50%;
+  top: 2rpx;
+  width: 4rpx;
+  height: 26rpx;
+  transform: translateX(-50%);
+}
+
+.icon-plus::after {
+  top: 50%;
+  left: 2rpx;
+  width: 26rpx;
+  height: 4rpx;
+  transform: translateY(-50%);
+}
+
+.icon-chevron {
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.icon-bell {
+  position: relative;
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+
+.icon-bell::before {
+  content: '';
+  position: absolute;
+  left: 5rpx;
+  top: 3rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 12rpx 12rpx 6rpx 6rpx;
+}
+
+.icon-bell::after {
+  content: '';
+  position: absolute;
+  left: 13rpx;
+  bottom: 1rpx;
+  width: 4rpx;
+  height: 4rpx;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -6rpx -18rpx 0 1rpx currentColor, 6rpx -18rpx 0 1rpx currentColor;
+}
+
+.icon-stack {
+  position: relative;
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+
+.icon-stack::before,
+.icon-stack::after {
+  content: '';
+  position: absolute;
+  left: 3rpx;
+  width: 24rpx;
+  height: 16rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 5rpx;
+}
+
+.icon-stack::before {
+  top: 4rpx;
+}
+
+.icon-stack::after {
+  top: 12rpx;
+  opacity: 0.55;
+}
+
+/* ---------- 表单 ---------- */
+.form-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 8rpx 28rpx;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-row {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 27rpx;
+  color: var(--ink-2);
+  margin-bottom: 14rpx;
+}
+
+.form-label__required::after {
+  content: '*';
+  color: var(--danger);
+  margin-left: 6rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 72rpx;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 140rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.form-placeholder {
+  color: var(--ink-3);
+}
+
+.form-hint {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+}
+
+.form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72rpx;
+  font-size: 30rpx;
+}
+
+/* ---------- 底部固定操作栏 ---------- */
+.footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid var(--line);
+  display: flex;
+  gap: 20rpx;
+}
+
+.footer-bar .taroify-button {
+  flex: 1;
+  width: auto;
+}
+
+.footer-bar .mini-btn {
+  height: 96rpx;
+  padding: 0 30rpx;
+  flex-shrink: 0;
+}
+
+/* ---------- 浮动添加按钮 ---------- */
+.fab {
+  position: fixed;
+  right: 36rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  z-index: 15;
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 30rpx rgba(47, 125, 98, 0.32);
+}
+
+.fab:active {
+  transform: scale(0.96);
+}
+
+/* ---------- 错误提示条 ---------- */
+.error-banner {
+  margin: 24rpx 32rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+/* ---------- Taroify 细节微调 ---------- */
+.taroify-button {
+  font-weight: 500;
+}
+
+.taroify-switch {
+  flex-shrink: 0;
+}
+
+.taroify-progress {
+  border-radius: 999rpx;
+  overflow: hidden;
+}

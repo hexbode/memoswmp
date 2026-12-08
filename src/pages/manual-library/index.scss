@@ -1,0 +1,128 @@
+.manual-library {
+  padding-bottom: 60rpx;
+
+  &__header {
+    padding: 24rpx 32rpx 0;
+  }
+
+  &__title {
+    display: block;
+    font-size: 46rpx;
+    font-weight: 600;
+    letter-spacing: 2rpx;
+    color: var(--ink);
+  }
+
+  &__sub {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: var(--ink-3);
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    height: 82rpx;
+    margin-top: 24rpx;
+    padding: 0 26rpx;
+    border-radius: 999rpx;
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  &__search-icon {
+    color: var(--ink-3);
+  }
+
+  &__input {
+    flex: 1;
+    height: 72rpx;
+    font-size: 27rpx;
+    color: var(--ink);
+  }
+
+  &__clear {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    color: var(--ink-2);
+    font-size: 28rpx;
+    line-height: 38rpx;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  &__list {
+    padding: 26rpx 32rpx 0;
+  }
+
+  &__loading {
+    display: block;
+    padding: 60rpx 0;
+    text-align: center;
+    font-size: 24rpx;
+    color: var(--ink-3);
+  }
+}
+
+.manual-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 16rpx;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+
+  &__icon {
+    width: 84rpx;
+    height: 84rpx;
+    border-radius: 20rpx;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 19rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon--link {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4rpx;
+  }
+
+  &__name {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  &__item {
+    font-size: 23rpx;
+    color: var(--ink-2);
+  }
+
+  &__meta {
+    font-size: 21rpx;
+    color: var(--ink-3);
+  }
+
+  &__arrow {
+    color: var(--ink-3);
+  }
+}

@@ -1,0 +1,570 @@
+.detail-page {
+  padding-bottom: calc(210rpx + env(safe-area-inset-bottom));
+}
+
+.detail-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  min-height: 60vh;
+
+  &__shimmer {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    border: 6rpx solid var(--primary-soft);
+    border-top-color: var(--primary);
+    animation: detail-spin 0.9s linear infinite;
+  }
+}
+
+@keyframes detail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 顶部概览 ---------- */
+.detail-hero {
+  margin: 24rpx 32rpx 0;
+  padding: 28rpx;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+  }
+
+  &__cover {
+    width: 132rpx;
+    height: 132rpx;
+    border-radius: 26rpx;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__initial {
+    font-size: 56rpx;
+    font-weight: 600;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+  }
+
+  &__name {
+    font-size: 38rpx;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 1rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 400rpx;
+  }
+
+  &__meta {
+    font-size: 24rpx;
+    color: var(--ink-2);
+  }
+
+  &__tags {
+    display: flex;
+    gap: 10rpx;
+    flex-wrap: wrap;
+  }
+
+  &__warranty {
+    margin-top: 26rpx;
+    padding-top: 22rpx;
+    border-top: 1rpx solid rgba(30, 42, 36, 0.08);
+  }
+
+  &__warranty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+    margin-bottom: 14rpx;
+  }
+
+  &__warranty-label {
+    font-size: 23rpx;
+    color: var(--ink-2);
+  }
+
+  &__warranty-days {
+    font-size: 23rpx;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  &__warranty-days--expired {
+    color: var(--danger);
+  }
+}
+
+.detail-progress {
+  height: 12rpx;
+  border-radius: 999rpx;
+  background: rgba(30, 42, 36, 0.08);
+  overflow: hidden;
+
+  &__bar {
+    height: 100%;
+    border-radius: 999rpx;
+    background: linear-gradient(90deg, #6fbf9e, var(--primary));
+    transition: width 0.3s ease;
+  }
+
+  &__bar--expired {
+    background: linear-gradient(90deg, #e0a39b, var(--danger));
+  }
+}
+
+/* ---------- 基本信息 ---------- */
+.info-card {
+  padding: 6rpx 28rpx;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__label {
+    font-size: 26rpx;
+    color: var(--ink-3);
+    flex-shrink: 0;
+  }
+
+  &__value {
+    font-size: 27rpx;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  &--column {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10rpx;
+  }
+
+  &__note {
+    font-size: 26rpx;
+    color: var(--ink-2);
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+}
+
+/* ---------- 保养提醒 ---------- */
+.reminder-card {
+  padding: 26rpx;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20rpx;
+  }
+
+  &__title {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  &__cycle {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: var(--ink-3);
+  }
+
+  &__next {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  &__next-day {
+    display: block;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  &__next-label {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 21rpx;
+    color: var(--ink-3);
+  }
+
+  &__actions {
+    display: flex;
+    gap: 14rpx;
+    margin-top: 24rpx;
+    flex-wrap: wrap;
+  }
+}
+
+.reminder-empty {
+  padding: 30rpx 28rpx;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+
+  &__title {
+    display: block;
+    font-size: 29rpx;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  &__desc {
+    display: block;
+    margin: 10rpx 0 22rpx;
+    font-size: 24rpx;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+}
+
+/* ---------- 照片 ---------- */
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+
+  &__item {
+    position: relative;
+    width: calc((100% - 32rpx) / 3);
+    padding-top: calc((100% - 32rpx) / 3);
+    border-radius: 18rpx;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  &__image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__placeholder {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8eee8, #f4f6f2);
+  }
+
+  &__badge {
+    position: absolute;
+    left: 10rpx;
+    bottom: 10rpx;
+    padding: 2rpx 12rpx;
+    border-radius: 999rpx;
+    background: rgba(20, 30, 24, 0.6);
+    color: #ffffff;
+    font-size: 19rpx;
+    line-height: 1.7;
+  }
+
+  &__add {
+    width: calc((100% - 32rpx) / 3);
+    padding-top: calc((100% - 32rpx) / 3);
+    position: relative;
+    border-radius: 18rpx;
+    border: 2rpx dashed rgba(47, 125, 98, 0.35);
+    background: rgba(47, 125, 98, 0.04);
+    color: var(--primary);
+    font-size: 21rpx;
+  }
+
+  &__add view {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__add text {
+    position: absolute;
+    left: 50%;
+    bottom: 26rpx;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 说明书 ---------- */
+.manual-entry {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(47, 125, 98, 0.12), rgba(47, 125, 98, 0.04));
+  border: 1rpx solid rgba(47, 125, 98, 0.14);
+
+  &__icon {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 18rpx;
+    background: var(--primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6rpx;
+  }
+
+  &__title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--primary-deep);
+  }
+
+  &__desc {
+    font-size: 21rpx;
+    color: var(--ink-3);
+  }
+
+  &__arrow {
+    color: var(--primary);
+  }
+}
+
+.manual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.manual-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 20rpx 22rpx;
+  background: var(--card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+
+  &__icon {
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 18rpx;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 19rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6rpx;
+  }
+
+  &__name {
+    font-size: 27rpx;
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 430rpx;
+  }
+
+  &__meta {
+    font-size: 21rpx;
+    color: var(--ink-3);
+  }
+
+  &__arrow {
+    color: var(--ink-3);
+  }
+}
+
+/* ---------- 时间线 ---------- */
+.timeline {
+  padding: 4rpx 0;
+
+  &__item {
+    display: flex;
+    gap: 18rpx;
+
+    &:last-child .timeline__line {
+      display: none;
+    }
+  }
+
+  &__rail {
+    width: 20rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 14rpx;
+    flex-shrink: 0;
+  }
+
+  &__dot {
+    width: 16rpx;
+    height: 16rpx;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6rpx rgba(47, 125, 98, 0.08);
+  }
+
+  &__line {
+    flex: 1;
+    width: 2rpx;
+    background: var(--line);
+    margin: 8rpx 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    padding: 18rpx 22rpx;
+    margin-bottom: 16rpx;
+    background: var(--card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    flex-wrap: wrap;
+  }
+
+  &__date {
+    font-size: 23rpx;
+    color: var(--ink-2);
+  }
+
+  &__cost {
+    font-size: 23rpx;
+    font-weight: 600;
+    color: var(--ink);
+    margin-left: auto;
+  }
+
+  &__note {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 25rpx;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  &__meta {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: var(--ink-3);
+  }
+
+  &__followup {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin-top: 12rpx;
+    padding: 12rpx 16rpx;
+    border-radius: 12rpx;
+    background: var(--warn-soft);
+  }
+
+  &__followup-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 21rpx;
+    color: var(--warn);
+  }
+
+  &__followup-done {
+    flex-shrink: 0;
+    padding: 4rpx 18rpx;
+    border-radius: 999rpx;
+    background: var(--warn);
+    color: #ffffff;
+    font-size: 20rpx;
+  }
+
+  &__arrow {
+    align-self: center;
+    color: var(--ink-3);
+  }
+}
+
+.records-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 26rpx 28rpx;
+  background: var(--card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  font-size: 24rpx;
+}
+
+.detail-page__delete {
+  color: var(--danger);
+  background: var(--danger-soft);
+}

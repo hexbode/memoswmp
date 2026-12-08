@@ -1,0 +1,9 @@
+{
+  "name": "calcReminder",
+  "version": "1.0.0",
+  "description": "计算并写入保养提醒的下次到期时间",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~4.0.2"
+  }
+}
